@@ -1,0 +1,753 @@
+/* Premium Dark Red Assignment Management Styles */
+
+.assignment-management {
+  padding: var(--space-8);
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Header Section */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+  animation: slideInTop 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.dashboard-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  animation: expandWidth 1s ease-out 0.3s both;
+}
+
+.dashboard-header h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-black);
+  color: var(--text-primary);
+  margin: 0;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  letter-spacing: -0.025em;
+  animation: slideInLeft 0.55s cubic-bezier(0, 0, 0, 1) both;
+  position: relative;
+}
+
+.dashboard-header h1::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 8px;
+  height: 8px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  animation: adDotOpacity 5s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.35);
+}
+
+/* Main Content */
+.dashboard-main {
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+/* Actions Section */
+.actions-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.actions-section > * {
+  animation: fadeInScale 0.45s cubic-bezier(0, 0, 0, 1) both;
+  animation-delay: calc(var(--animation-delay, 0) * 0.08s);
+}
+
+/* Staggered animations for action buttons */
+.actions-section > :nth-child(1) { --animation-delay: 0; }
+.actions-section > :nth-child(2) { --animation-delay: 1; }
+.actions-section > :nth-child(3) { --animation-delay: 2; }
+
+/* Assignments Section */
+.assignments-section {
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.assignments-section h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+  animation: slideInLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Assignment Cards Grid */
+.assignments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--space-6);
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+.assignment-card {
+  background: rgba(30, 41, 59, 0.8);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.5s cubic-bezier(0, 0, 0, 1) both;
+  animation-delay: calc(var(--card-index, 0) * 0.06s);
+}
+
+.assignment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.06), transparent);
+  transition: left 0.55s cubic-bezier(0, 0, 0, 1);
+}
+
+.assignment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(220, 38, 38, 0.12);
+  border-color: var(--border-variant);
+}
+
+.assignment-card:hover::before {
+  left: 100%;
+}
+
+/* Assignment Header */
+.assignment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.assignment-header h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+}
+
+/* Status Badge */
+.status-badge {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  color: white;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+/* Assignment Details */
+.assignment-details {
+  margin-bottom: var(--space-6);
+}
+
+.assignment-details p {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+
+.assignment-details strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Progress Section */
+.progress-section {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.progress-header span {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.auto-progress-indicator {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-inner);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+/* Assignment Actions */
+.assignment-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.assignment-actions .form-select,
+.assignment-actions .form-input {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Profile Button Styles */
+.profile-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3);
+}
+
+.profile-btn:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 114, 128, 0.4);
+}
+
+.profile-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 6px rgba(107, 114, 128, 0.3);
+}
+
+.profile-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.3);
+}
+
+.profile-btn:disabled {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Checklist Section */
+.checklist-section {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  animation: slideInTop 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.checklist-section h4 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.checklist-item {
+  padding: var(--space-4);
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-elastic);
+  position: relative;
+  overflow: hidden;
+}
+
+.checklist-item.locked {
+  opacity: 0.6;
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.checklist-item.locked-completed {
+  opacity: 0.8;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.checklist-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.checklist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.checklist-header h5 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lock-icon {
+  font-size: var(--font-size-sm);
+  animation: float 2s ease-in-out infinite;
+}
+
+.checklist-status {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.checklist-status.en_attente {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.checklist-status.en_cours {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.checklist-status.termine {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.checklist-status.saute {
+  background: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+  border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.checklist-status.bloque {
+  background: rgba(220, 38, 38, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.checklist-description {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-3);
+}
+
+.checklist-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.checklist-meta span {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  padding: var(--space-1) var(--space-2);
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.obligatory {
+  color: #ef4444 !important;
+  border-color: rgba(220, 38, 38, 0.3) !important;
+  font-weight: var(--font-weight-bold);
+}
+
+.locked-info {
+  color: #f59e0b !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.completed-info {
+  color: #10b981 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: rgba(30, 41, 59, 0.95);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-2xl);
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-2xl);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-modal:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(90deg);
+}
+
+/* Assignment Form */
+.assignment-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.assignment-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.assignment-form label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  position: relative;
+  padding-left: var(--space-2);
+}
+
+.assignment-form label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+}
+
+/* Parcours Summary */
+.parcours-summary {
+  padding: var(--space-4);
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-5);
+  backdrop-filter: blur(10px);
+}
+
+.parcours-summary h4 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-light);
+  margin-bottom: var(--space-3);
+}
+
+.parcours-summary p {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.parcours-summary strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: flex-end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12);
+  color: var(--text-secondary);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.loading::before {
+  content: '';
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border);
+  border-top: 4px solid var(--accent-red);
+  border-radius: var(--radius-full);
+  animation: spin 0.85s linear infinite;
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-glow);
+  position: relative;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid transparent;
+  border-top: 2px solid rgba(220, 38, 38, 0.3);
+  border-radius: var(--radius-full);
+  animation: spin 1.5s linear infinite reverse;
+}
+
+@keyframes adDotOpacity {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Staggered animations for assignment cards */
+.assignments-grid > :nth-child(1) { --card-index: 0; }
+.assignments-grid > :nth-child(2) { --card-index: 1; }
+.assignments-grid > :nth-child(3) { --card-index: 2; }
+.assignments-grid > :nth-child(4) { --card-index: 3; }
+.assignments-grid > :nth-child(5) { --card-index: 4; }
+.assignments-grid > :nth-child(6) { --card-index: 5; }
+.assignments-grid > :nth-child(7) { --card-index: 6; }
+.assignments-grid > :nth-child(8) { --card-index: 7; }
+.assignments-grid > :nth-child(9) { --card-index: 8; }
+.assignments-grid > :nth-child(10) { --card-index: 9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .assignment-management,
+  .dashboard-main,
+  .actions-section,
+  .assignments-section,
+  .assignments-grid {
+    animation: none !important;
+  }
+
+  .actions-section > *,
+  .assignment-card {
+    animation: none !important;
+  }
+
+  .dashboard-header h1::before {
+    animation: none !important;
+  }
+
+  .progress-fill::after {
+    animation: none !important;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .assignments-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+  
+  .assignment-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .assignment-actions .form-select,
+  .assignment-actions .form-input {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .assignment-management {
+    padding: var(--space-4);
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  
+  .dashboard-header h1 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .assignments-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    padding: var(--space-6);
+    margin: var(--space-4);
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .progress-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  
+  .checklist-meta {
+    flex-direction: column;
+  }
+}
